@@ -83,11 +83,7 @@ Disjoint classes:
 | `isColleagueOf` | Person | Person | - | **Symmetric** |
 
 **Property chain (أهم حاجة في المشروع):**
-على `hasSkill` تحت SubProperty Of (Chains) اكتبوا:
-
-```
-hasSkill o isSubSkillOf
-```
+على `hasSkill` لازم يتعمل property chain (في خانة SubProperty Of (Chains)) بيتكون من `hasSkill` وبعدها `isSubSkillOf`، ونتيجته `hasSkill`.
 
 يعني: لو Candidate عنده Skill، والـ Skill دي sub-skill من Skill تانية، يبقى الـ Candidate عنده الـ Skill التانية كمان.
 `isSubSkillOf` كـ Transitive لوحدها **مش كفاية** إن الـ reasoner يستنتج إن Ahmed بيعرف Programming. الـ chain هي اللي بتربط الاتنين.
@@ -120,15 +116,17 @@ hasSkill o isSubSkillOf
 
 ### 3.4 Restrictions و Defined Classes
 
-| Class | النوع | Expression |
+| Class | النوع | المطلوب |
 |---|---|---|
-| Candidate | SubClass Of | `hasSkill some Skill` |
-| Job | SubClass Of | `requiresSkill some Skill` |
-| Job | SubClass Of | `postedBy exactly 1 Company` |
-| Application | SubClass Of | `forJob exactly 1 Job` |
-| Interview | SubClass Of | `conductedBy some Recruiter` |
-| ExperiencedCandidate | Equivalent To | `Candidate and (yearsOfExperience some xsd:integer[>= 5])` |
-| HighPayingJob | Equivalent To | `Job and (salary some xsd:decimal[>= 30000])` |
+| Candidate | SubClass Of | كل Candidate عنده Skill واحدة على الأقل (نوع some) |
+| Job | SubClass Of | كل Job بتطلب Skill واحدة على الأقل (نوع some) |
+| Job | SubClass Of | كل Job متنشورة من Company واحدة بالظبط (نوع exactly) |
+| Application | SubClass Of | كل Application لـ Job واحدة بالظبط (نوع exactly) |
+| Interview | SubClass Of | كل Interview بيعملها Recruiter واحد على الأقل (نوع some) |
+| ExperiencedCandidate | Equivalent To | Candidate عنده خبرة 5 سنين أو أكتر (data range على `yearsOfExperience`) |
+| HighPayingJob | Equivalent To | Job مرتبها 30000 أو أكتر (data range على `salary`) |
+
+كتابة الـ expressions دي بصيغة Protégé هي شغل شخص 2.
 
 ### 3.5 Individuals (26 individual)
 
@@ -199,11 +197,13 @@ hasSkill o isSubSkillOf
 
 | السؤال | النتيجة المتوقعة | السبب |
 |---|---|---|
-| `Candidate and hasSkill value Programming` | Ahmed_Hassan، Sara_Ali، Omar_Khaled | inferred من الـ chain و Transitive (Ahmed: Django ثم Python ثم Programming) |
-| `isSubSkillOf value Programming` | Python، Java، Django | Django inferred بسبب Transitive |
-| `ExperiencedCandidate` | Ahmed_Hassan، Omar_Khaled | defined class، الـ reasoner صنّفهم لوحده |
-| `HighPayingJob` | Job_BackendDev، Job_DataScientist | defined class |
-| `isColleagueOf value Ahmed_Hassan` | Sara_Ali | inferred بسبب Symmetric |
+| مين المرشحين اللي بيعرفوا Programming؟ | Ahmed_Hassan، Sara_Ali، Omar_Khaled | inferred من الـ chain و Transitive (Ahmed: Django ثم Python ثم Programming) |
+| إيه الـ skills اللي تحت Programming؟ | Python، Java، Django | Django inferred بسبب Transitive |
+| مين الـ ExperiencedCandidate؟ | Ahmed_Hassan، Omar_Khaled | defined class، الـ reasoner صنّفهم لوحده |
+| إيه الـ HighPayingJob؟ | Job_BackendDev، Job_DataScientist | defined class |
+| مين زميل Ahmed_Hassan؟ | Sara_Ali | inferred بسبب Symmetric |
+
+كتابة الـ DL Queries نفسها شغل شخص 4.
 
 ---
 
@@ -262,14 +262,14 @@ hasSkill o isSubSkillOf
 - القسم 3.1 و 3.2 من الخطة دي
 
 **المهام:**
-1. يعمل GitHub repository باسم `job-recruitment-ontology` بالهيكل اللي في القسم 9، ويضيف الخطة دي فيه.
+1. يتأكد إن كل أعضاء الفريق عندهم صلاحية push على الـ repository (`https://github.com/Alaa-Alyy/Knowledge-Management-System`)، من Settings ثم Collaborators.
 2. يعمل Google Doc للتقرير بالعناوين اللي في القسم 8 ويشاركه مع الفريق.
 3. يفتح Protégé ويعمل ontology جديدة بالـ IRI المتفق عليه.
 4. يضيف كل الـ classes اللي في القسم 3.1 بالـ hierarchy. الـ defined classes (`ExperiencedCandidate` و `HighPayingJob`) يعملها classes فاضية بس، وشخص 2 هيكمّلها.
 5. يضيف الـ disjointness اللي في القسم 3.1.
 6. يضيف كل الـ Object Properties اللي في القسم 3.2، ولكل واحدة domain و range.
 7. يضيف الـ inverse pairs: `hasSkill`/`isSkillOf`، `postedBy`/`hasPosted`، `submitted`/`submittedBy`.
-8. يضيف الـ property chain على `hasSkill`: تحت SubProperty Of (Chains) يكتب `hasSkill o isSubSkillOf`.
+8. يضيف الـ property chain على `hasSkill` اللي في القسم 3.2.
 9. يسيب الـ checkboxes بتاعة Transitive و Symmetric و Functional فاضية، لأن دي شغل شخص 3.
 10. يشغّل HermiT ويتأكد إنه consistent.
 11. يحفظ بصيغة RDF/XML باسم `recruitment_v1.owl`.
@@ -306,9 +306,7 @@ hasSkill o isSubSkillOf
 **المهام:**
 1. يضيف كل الـ Data Properties اللي في القسم 3.3، ولكل واحدة domain و datatype. ماينساش `nationalID` و `age` و `yearsOfExperience` و `salary`.
 2. يضيف الـ restrictions اللي في القسم 3.4 على Candidate و Job و Application و Interview (في خانة SubClass Of).
-3. يكمّل الـ defined classes في خانة Equivalent To:
-   - `ExperiencedCandidate`: `Candidate and (yearsOfExperience some xsd:integer[>= 5])`
-   - `HighPayingJob`: `Job and (salary some xsd:decimal[>= 30000])`
+3. يكمّل الـ defined classes `ExperiencedCandidate` و `HighPayingJob` في خانة Equivalent To حسب القسم 3.4.
 4. يتأكد إن مفيش restriction فيها min أو max أو exactly على `hasSkill` أو `isSkillOf` أو `isSubSkillOf`، لأن ده هيكسر OWL 2 DL.
 5. يشغّل HermiT ويتأكد إنه consistent.
 6. يحفظ باسم `recruitment_v2.owl`.
@@ -352,7 +350,7 @@ hasSkill o isSubSkillOf
 3. يتأكد من الـ datatypes: decimal للمرتبات والدرجات، و integer للأعمار والخبرة، و date للتواريخ.
 4. يشغّل HermiT ويتأكد إنه consistent.
 5. يعمل الإثباتات التلاتة للـ characteristics (الجدول اللي تحت).
-6. يشغّل SPARQL Query 1 (القسم 7) من تاب SPARQL Query ويتأكد إن النتيجة مطابقة للمتوقع.
+6. يكتب ويشغّل SPARQL Query 1 (المطلوب في القسم 7) من تاب SPARQL Query ويتأكد إن النتيجة مطابقة للمتوقع.
 7. يحفظ باسم `recruitment_v3.owl`.
 8. يحفظ نص الـ query في `queries/q1_candidates_by_skill.rq`.
 9. ياخد الـ screenshots ويكتب فقراته في التقرير.
@@ -395,12 +393,12 @@ hasSkill o isSubSkillOf
 
 **المهام:**
 1. يشغّل HermiT: من قايمة Reasoner يختار HermiT وبعدين Start reasoner. ياخد screenshot بيوضح إنه consistent.
-2. يشغّل الـ DL Queries من تاب DL Query، ويعلّم على Instances:
-   - Query A (نتيجة inferred): `Candidate and hasSkill value Programming`
-   - Query B (defined class): `ExperiencedCandidate`
-   - Query C: `HighPayingJob`
+2. يكتب ويشغّل 3 DL Queries على الأقل من تاب DL Query (ويعلّم على Instances)، تجاوب على الأسئلة اللي في القسم 3.6:
+   - Query A (نتيجة inferred): المرشحين اللي بيعرفوا Programming
+   - Query B (defined class): الـ ExperiencedCandidate
+   - Query C: الـ HighPayingJob
 3. يقارن النتايج بالجدول في القسم 3.6. لو فيه اختلاف يصلّحه بنفسه حسب القسم 3 ويبلّغ الجروب.
-4. يشغّل SPARQL Query 2 (القسم 7) ويحفظ النص في `queries/q2_high_salary_jobs.rq`. لو عنده وقت يعمل Query 3 كمان.
+4. يكتب ويشغّل SPARQL Query 2 (المطلوب في القسم 7) ويحفظ النص في `queries/q2_high_salary_jobs.rq`. لو عنده وقت يعمل Query 3 كمان.
 5. Visualization: من Window يختار Tabs وبعدين OntoGraf. يعرض الـ classes والـ individuals والعلاقات وياخد screenshot واضح (ممكن اتنين: واحد للـ classes وواحد للـ individuals).
 6. يكتب القسم 1 (Introduction) والقسم 7 والقسم 9 وجزء Query 2 في التقرير.
 7. يراجع التقرير كله (من 3 لـ 5 صفحات) ويصدّره PDF.
@@ -426,67 +424,18 @@ hasSkill o isSubSkillOf
 
 ---
 
-## 7. استعلامات SPARQL
+## 7. استعلامات SPARQL (المطلوب)
 
-غيّروا الـ PREFIX لو الـ IRI بتاعكم مختلف.
+كل شخص بيكتب الـ query بتاعته بنفسه. المكتوب هنا هو المطلوب والنتيجة المتوقعة بس.
+ماتنسوش تعدّلوا الـ PREFIX على الـ IRI بتاع الـ ontology.
 
-**Query 1 (شخص 3): المرشحين اللي عندهم Python أو أي sub-skill منها**
+| Query | الكاتب | المطلوب | لازم تستخدم | النتيجة المتوقعة |
+|---|---|---|---|---|
+| Query 1 | شخص 3 | أسماء المرشحين اللي عندهم Python أو أي skill تحتها، مع اسم الـ skill | property path على `isSubSkillOf` (عشان Django تظهر) | Ahmed_Hassan (Django)، Sara_Ali (Python) |
+| Query 2 | شخص 4 | الوظايف اللي مرتبها 20000 أو أكتر، مع اسم الشركة، من الأعلى للأقل | `FILTER` و `ORDER BY` | Data Scientist (40000)، Backend Developer (35000)، Java Developer (28000) |
+| Query 3 (اختياري) | شخص 4 | عدد المتقدمين لكل وظيفة | `COUNT` و `GROUP BY` | Backend Developer (2)، Data Scientist (1)، Java Developer (1) |
 
-```sparql
-PREFIX :    <http://www.semanticweb.org/recruitment#>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-
-SELECT ?name ?skillName
-WHERE {
-  ?c rdf:type :Candidate ;
-     :fullName ?name ;
-     :hasSkill ?s .
-  ?s :isSubSkillOf* :Python ;
-     :skillName ?skillName .
-}
-ORDER BY ?name
-```
-
-النتيجة المتوقعة: Ahmed_Hassan (Django)، Sara_Ali (Python).
-الـ `*` معناها: امشي على `isSubSkillOf` صفر مرة أو أكتر، فبتجيب Django كمان.
-
-**Query 2 (شخص 4): الوظايف اللي مرتبها 20000 أو أكتر، من الأعلى للأقل (FILTER)**
-
-```sparql
-PREFIX :    <http://www.semanticweb.org/recruitment#>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-
-SELECT ?title ?company ?salary
-WHERE {
-  ?job rdf:type :Job ;
-       :jobTitle ?title ;
-       :salary ?salary ;
-       :postedBy ?c .
-  ?c :companyName ?company .
-  FILTER (?salary >= 20000)
-}
-ORDER BY DESC(?salary)
-```
-
-النتيجة المتوقعة: Data Scientist (40000)، Backend Developer (35000)، Java Developer (28000).
-
-**Query 3 (اختياري، شخص 4): عدد المتقدمين لكل وظيفة (aggregate)**
-
-```sparql
-PREFIX :    <http://www.semanticweb.org/recruitment#>
-PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-
-SELECT ?title (COUNT(?app) AS ?applicants)
-WHERE {
-  ?app rdf:type :Application ;
-       :forJob ?job .
-  ?job :jobTitle ?title .
-}
-GROUP BY ?title
-ORDER BY DESC(?applicants)
-```
-
-النتيجة المتوقعة: Backend Developer (2)، Data Scientist (1)، Java Developer (1).
+ملحوظة: تاب SPARQL في Protégé بيشتغل على الحاجات المكتوبة بس (asserted)، مش على نتايج الـ reasoner. عشان كده Query 1 محتاجة property path عشان توصل لـ Django.
 
 ---
 
@@ -511,7 +460,7 @@ ORDER BY DESC(?applicants)
 ## 9. هيكل الـ GitHub Repository
 
 ```
-job-recruitment-ontology/
+Knowledge-Management-System/
 ├── README.md
 ├── PROJECT_PLAN.md
 ├── ontology/
@@ -525,8 +474,10 @@ job-recruitment-ontology/
 │   └── q3_applicants_per_job.rq
 ├── screenshots/
 │   └── (من 01 لـ 15)
-└── report/
-    └── report.pdf
+├── report/
+│   └── report.pdf
+└── assets/
+    └── (صور الـ README)
 ```
 
 كل شخص يعمل commit لشغله لما يخلّص، مثلاً `stage 1: classes and object properties`. كده هيبقى واضح في التاريخ مين عمل إيه. لو GitHub صعب على حد، Google Drive يعمل نفس الشغل.
@@ -554,7 +505,7 @@ job-recruitment-ontology/
 - [ ] HermiT بيقول consistent على الملف النهائي
 - [ ] كل property ليها domain و range
 - [ ] كل individual ليه type و assertions
-- [ ] الـ DL Query `Candidate and hasSkill value Programming` بترجع Ahmed_Hassan (نتيجة inferred)
+- [ ] الـ DL Query بتاعة "مين بيعرف Programming" بترجع Ahmed_Hassan (نتيجة inferred)
 - [ ] الـ characteristics التلاتة ليهم screenshot بيوضح الاستخدام
 - [ ] استعلامين SPARQL على الأقل بيرجعوا نتايج، وواحد منهم فيه FILTER
 - [ ] OntoGraf screenshot فيه classes و properties و individuals

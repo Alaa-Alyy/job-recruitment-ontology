@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1d3a"/>
+      <stop offset="0.6" stop-color="#14396e"/>
+      <stop offset="1" stop-color="#1f5bb5"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .t  { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #ffffff; }
+    .s  { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; fill: #a9c8ff; }
+    .up { animation: up 0.9s ease-out both; }
+    .d1 { animation-delay: 0.25s; }
+    .d2 { animation-delay: 0.5s; }
+    .edge { stroke: #7fa8e8; stroke-width: 2; stroke-dasharray: 5 7; animation: flow 2s linear infinite; }
+    .node { fill: #ffffff; animation: pulse 3s ease-in-out infinite; }
+    .n2 { animation-delay: 0.6s; } .n3 { animation-delay: 1.2s; }
+    .n4 { animation-delay: 1.8s; } .n5 { animation-delay: 2.4s; }
+    @keyframes up    { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes flow  { to { stroke-dashoffset: -24; } }
+    @keyframes pulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+  </style>
+
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <rect y="294" width="1200" height="6" fill="url(#bar)"/>
+
+  <g opacity="0.9">
+    <line class="edge" x1="820" y1="80"  x2="940"  y2="140"/>
+    <line class="edge" x1="940" y1="140" x2="1080" y2="90"/>
+    <line class="edge" x1="940" y1="140" x2="900"  y2="230"/>
+    <line class="edge" x1="900" y1="230" x2="1040" y2="220"/>
+    <line class="edge" x1="1080" y1="90" x2="1040" y2="220"/>
+    <circle class="node"    cx="820"  cy="80"  r="9"/>
+    <circle class="node n2" cx="940"  cy="140" r="13"/>
+    <circle class="node n3" cx="1080" cy="90"  r="9"/>
+    <circle class="node n4" cx="900"  cy="230" r="9"/>
+    <circle class="node n5" cx="1040" cy="220" r="11"/>
+  </g>
+
+  <text class="t up"    x="70" y="135" font-size="54" font-weight="800">Job Recruitment Ontology</text>
+  <text class="s up d1" x="72" y="185" font-size="22">OWL 2 DL  ·  Protégé  ·  HermiT Reasoner  ·  SPARQL</text>
+  <text class="s up d2" x="72" y="225" font-size="16" opacity="0.8">Knowledge Base Management  —  Final Project</text>
+</svg>
