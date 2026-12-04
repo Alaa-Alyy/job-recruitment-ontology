@@ -1,0 +1,276 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/recruitment#"
+     xml:base="http://www.semanticweb.org/recruitment"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/recruitment">
+        <rdfs:comment xml:lang="en">Job Recruitment Ontology — Stage 1 (Schema Architect): classes, object properties, inverse pairs, and the hasSkill/isSubSkillOf property chain only. Data properties, restrictions, defined-class equivalences, individuals, and the Transitive/Symmetric/Functional characteristics are intentionally left for later stages, per PROJECT_PLAN.md.</rdfs:comment>
+    </owl:Ontology>
+
+
+
+    <!-- ////////////////////////////////////////////////////////////////// -->
+    <!--
+    //
+    // Object Properties
+    //
+    /////////////////////////////////////////////////////////////////////// -->
+
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#hasSkill -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/recruitment#hasSkill">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/recruitment#Candidate"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/recruitment#Skill"/>
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/recruitment#isSkillOf"/>
+        <owl:propertyChainAxiom rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/recruitment#hasSkill"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/recruitment#isSubSkillOf"/>
+        </owl:propertyChainAxiom>
+    </owl:ObjectProperty>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#isSkillOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/recruitment#isSkillOf">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/recruitment#Skill"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/recruitment#Candidate"/>
+    </owl:ObjectProperty>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#requiresSkill -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/recruitment#requiresSkill">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/recruitment#Job"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/recruitment#Skill"/>
+    </owl:ObjectProperty>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#postedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/recruitment#postedBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/recruitment#Job"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/recruitment#Company"/>
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/recruitment#hasPosted"/>
+    </owl:ObjectProperty>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#hasPosted -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/recruitment#hasPosted">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/recruitment#Company"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/recruitment#Job"/>
+    </owl:ObjectProperty>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#submitted -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/recruitment#submitted">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/recruitment#Candidate"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/recruitment#Application"/>
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/recruitment#submittedBy"/>
+    </owl:ObjectProperty>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#submittedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/recruitment#submittedBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/recruitment#Application"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/recruitment#Candidate"/>
+    </owl:ObjectProperty>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#forJob -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/recruitment#forJob">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/recruitment#Application"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/recruitment#Job"/>
+    </owl:ObjectProperty>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#hasInterview -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/recruitment#hasInterview">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/recruitment#Application"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/recruitment#Interview"/>
+    </owl:ObjectProperty>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#conductedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/recruitment#conductedBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/recruitment#Interview"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/recruitment#Recruiter"/>
+    </owl:ObjectProperty>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#worksFor -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/recruitment#worksFor">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/recruitment#Recruiter"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/recruitment#Company"/>
+    </owl:ObjectProperty>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#isSubSkillOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/recruitment#isSubSkillOf">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/recruitment#Skill"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/recruitment#Skill"/>
+        <!-- Transitive characteristic intentionally NOT set here: stage 3 (شخص 3) activates it alongside the individuals, so its effect can be demonstrated with real data per PROJECT_PLAN.md section 6. -->
+    </owl:ObjectProperty>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#isColleagueOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/recruitment#isColleagueOf">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/recruitment#Person"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/recruitment#Person"/>
+        <!-- Symmetric characteristic intentionally NOT set here: stage 3 (شخص 3) activates it alongside the individuals. -->
+    </owl:ObjectProperty>
+
+
+
+    <!-- ////////////////////////////////////////////////////////////////// -->
+    <!--
+    //
+    // Classes
+    //
+    /////////////////////////////////////////////////////////////////////// -->
+
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#Person -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/recruitment#Person"/>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#Candidate -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/recruitment#Candidate">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/recruitment#Person"/>
+    </owl:Class>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#Recruiter -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/recruitment#Recruiter">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/recruitment#Person"/>
+    </owl:Class>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#Company -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/recruitment#Company"/>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#Job -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/recruitment#Job"/>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#Skill -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/recruitment#Skill"/>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#TechnicalSkill -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/recruitment#TechnicalSkill">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/recruitment#Skill"/>
+    </owl:Class>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#SoftSkill -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/recruitment#SoftSkill">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/recruitment#Skill"/>
+    </owl:Class>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#Application -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/recruitment#Application"/>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#Interview -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/recruitment#Interview"/>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#ExperiencedCandidate -->
+
+    <!-- Defined class left EMPTY on purpose: the Equivalent To expression (yearsOfExperience-based data range) is شخص 2's job in stage 2, per PROJECT_PLAN.md section 3.4 / 6. -->
+    <owl:Class rdf:about="http://www.semanticweb.org/recruitment#ExperiencedCandidate"/>
+
+
+
+    <!-- http://www.semanticweb.org/recruitment#HighPayingJob -->
+
+    <!-- Defined class left EMPTY on purpose: the Equivalent To expression (salary-based data range) is شخص 2's job in stage 2. -->
+    <owl:Class rdf:about="http://www.semanticweb.org/recruitment#HighPayingJob"/>
+
+
+
+    <!-- ////////////////////////////////////////////////////////////////// -->
+    <!--
+    //
+    // Disjoint Classes
+    //
+    /////////////////////////////////////////////////////////////////////// -->
+
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/recruitment#Candidate"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/recruitment#Recruiter"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/recruitment#TechnicalSkill"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/recruitment#SoftSkill"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+
+    <owl:AllDisjointClasses>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/recruitment#Person"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/recruitment#Company"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/recruitment#Job"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/recruitment#Skill"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/recruitment#Application"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/recruitment#Interview"/>
+        </owl:members>
+    </owl:AllDisjointClasses>
+
+
+</rdf:RDF>
