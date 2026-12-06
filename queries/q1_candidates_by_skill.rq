@@ -2,6 +2,7 @@
 # The prefix keeps the ontology namespace short throughout the query.
 PREFIX : <http://www.semanticweb.org/recruitment#>
 
+# DISTINCT avoids duplicate candidate/skill pairs in the result.
 SELECT DISTINCT ?candidate ?skillName
 WHERE {
   ?candidate a :Candidate ;
