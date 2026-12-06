@@ -1,4 +1,5 @@
 # Query 1 returns each candidate and matching skill in the Python skill branch.
+# The prefix keeps the ontology namespace short throughout the query.
 PREFIX : <http://www.semanticweb.org/recruitment#>
 
 SELECT DISTINCT ?candidate ?skillName
