@@ -1,3 +1,4 @@
+# Query 1 returns each candidate and matching skill in the Python skill branch.
 PREFIX : <http://www.semanticweb.org/recruitment#>
 
 SELECT DISTINCT ?candidate ?skillName
