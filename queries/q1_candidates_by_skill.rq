@@ -5,6 +5,7 @@ PREFIX : <http://www.semanticweb.org/recruitment#>
 # DISTINCT avoids duplicate candidate/skill pairs in the result.
 SELECT DISTINCT ?candidate ?skillName
 WHERE {
+  # Limit the first variable to resources typed as Candidates.
   ?candidate a :Candidate ;
              :hasSkill ?skill .
   ?skill :isSubSkillOf* :Python ;
