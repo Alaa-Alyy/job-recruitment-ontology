@@ -9,6 +9,7 @@ WHERE {
   ?candidate a :Candidate ;
              # Follow each candidate's asserted skill relation.
              :hasSkill ?skill .
+  # A zero-length path matches Python itself; longer paths match its subskills.
   ?skill :isSubSkillOf* :Python ;
          :skillName ?skillName .
 }
