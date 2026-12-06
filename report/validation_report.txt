@@ -1,0 +1,213 @@
+===================================================================
+  Stage 2 Validation Report — recruitment_v2.owl
+  Job Recruitment Ontology · Project 16 · Person 2 (Constraints Engineer)
+===================================================================
+
+Generated: 2026-12-06
+
+
+─────────────────────────────────────────────────────────────────
+1. OBJECT PROPERTY COUNT CORRECTION (from review of v1.owl)
+─────────────────────────────────────────────────────────────────
+
+The Stage 1 report correctly states 13 named object properties.
+The figure "10" quoted in the initial analysis was wrong.
+Actual count in recruitment_v1.owl:
+
+  hasSkill, isSkillOf, requiresSkill, postedBy, hasPosted,
+  submitted, submittedBy, forJob, hasInterview, conductedBy,
+  worksFor, isSubSkillOf, isColleagueOf
+  → 13 object properties ✓
+
+All 13 are preserved unchanged in recruitment_v2.owl.
+
+
+─────────────────────────────────────────────────────────────────
+2. WHAT WAS ADDED IN STAGE 2
+─────────────────────────────────────────────────────────────────
+
+2.1 Data Properties — 17 added (rubric item #3: requires ≥ 10)
+────────────────────────────────────────────────────────────────
+
+  Property             Domain       Range            Char (Stage 3)
+  ─────────────────────────────────────────────────────────────────
+  fullName             Person       xsd:string
+  email                Person       xsd:string
+  nationalID           Person       xsd:string       Functional
+  age                  Person       xsd:integer      Functional
+  yearsOfExperience    Candidate    xsd:integer      Functional
+  companyName          Company      xsd:string
+  industry             Company      xsd:string
+  jobTitle             Job          xsd:string
+  salary               Job          xsd:decimal      Functional
+  city                 Job          xsd:string
+  jobType              Job          xsd:string
+  postedDate           Job          xsd:date
+  skillName            Skill        xsd:string
+  applicationDate      Application  xsd:date
+  status               Application  xsd:string
+  interviewDate        Interview    xsd:date
+  score                Interview    xsd:decimal
+  ─────────────────────────────────────────────────────────────────
+  Total: 17 ✓
+
+  Functional characteristics on nationalID, age, yearsOfExperience,
+  salary, postedBy (object), forJob (object) are deferred to Stage 3
+  (Person 3), per PROJECT_PLAN.md section 6.
+
+
+2.2 SubClass Restrictions — 5 added (rubric item #5: requires ≥ 3)
+────────────────────────────────────────────────────────────────────
+
+  Class         Type         Manchester Syntax
+  ─────────────────────────────────────────────────────────────────
+  Candidate     SubClass Of  hasSkill some Skill
+  Job           SubClass Of  requiresSkill some Skill
+  Job           SubClass Of  postedBy exactly 1 Company
+  Application   SubClass Of  forJob exactly 1 Job
+  Interview     SubClass Of  conductedBy some Recruiter
+  ─────────────────────────────────────────────────────────────────
+  Total: 5 ✓
+
+
+2.3 Defined Classes — 2 added (rubric item #5, counts toward the
+    required "defined classes" portion)
+─────────────────────────────────────────────────────────────────
+
+  ExperiencedCandidate  ≡  Candidate ⊓ (yearsOfExperience some integer[≥ 5])
+  HighPayingJob         ≡  Job ⊓ (salary some decimal[≥ 30000])
+
+
+─────────────────────────────────────────────────────────────────
+3. OWL 2 DL COMPLIANCE ANALYSIS
+─────────────────────────────────────────────────────────────────
+
+3.1 Non-simple property check (the most common Stage 2 pitfall)
+────────────────────────────────────────────────────────────────
+
+  Rule: OWL 2 DL forbids cardinality restrictions (min / max / exactly)
+  on non-simple properties.
+
+  Non-simple properties in this ontology:
+  ┌─────────────────┬─────────────────────────────────────────────────────┐
+  │ Property        │ Reason for being non-simple                         │
+  ├─────────────────┼─────────────────────────────────────────────────────┤
+  │ hasSkill        │ Has a property chain super-property                 │
+  │                 │ (hasSkill ∘ isSubSkillOf → hasSkill)                │
+  │ isSkillOf       │ Inverse of hasSkill (non-simple by inheritance)     │
+  │ isSubSkillOf    │ Component of the hasSkill chain; will additionally  │
+  │                 │ become non-simple when Person 3 adds Transitive     │
+  └─────────────────┴─────────────────────────────────────────────────────┘
+
+  Action taken in recruitment_v2.owl:
+  ✓ Only someValuesFrom (some) used on hasSkill — SAFE
+  ✓ No restriction of any kind placed on isSkillOf or isSubSkillOf
+  ✓ cardinality (exactly 1) used only on postedBy and forJob,
+    which are SIMPLE properties (no chain, not transitive)
+
+3.2 Data property restrictions in defined classes
+────────────────────────────────────────────────
+
+  ✓ ExperiencedCandidate uses someValuesFrom on yearsOfExperience
+    (a simple data property) — valid OWL 2 DL
+  ✓ HighPayingJob uses someValuesFrom on salary
+    (a simple data property) — valid OWL 2 DL
+  ✓ Both use rdfs:Datatype with owl:withRestrictions / xsd:minInclusive
+    for the data range — correct OWL 2 syntax
+
+3.3 Disjointness — preserved from v1
+──────────────────────────────────────
+
+  ✓ Candidate / Recruiter — disjoint
+  ✓ TechnicalSkill / SoftSkill — disjoint
+  ✓ Person, Company, Job, Skill, Application, Interview — all pairwise disjoint
+
+  Interaction to be aware of: ExperiencedCandidate is a subclass of
+  Candidate, and Candidate is disjoint with Recruiter. HermiT will
+  correctly rule out any individual being both an ExperiencedCandidate
+  and a Recruiter.
+
+3.4 Property chain integrity — preserved from v1
+──────────────────────────────────────────────────
+
+  ✓ hasSkill ∘ isSubSkillOf → hasSkill (chain) — present and unchanged
+  ✓ No new axiom was introduced that conflicts with the chain.
+
+
+─────────────────────────────────────────────────────────────────
+4. EXPECTED HERMIT RESULTS AFTER STAGE 3 (INDIVIDUALS ADDED)
+─────────────────────────────────────────────────────────────────
+
+  Query                                   Expected result
+  ─────────────────────────────────────────────────────────────────
+  Instances of ExperiencedCandidate?      Ahmed_Hassan, Omar_Khaled
+  Instances of HighPayingJob?             Job_BackendDev, Job_DataScientist
+  hasSkill Programming? (inferred)        Ahmed_Hassan (via Django→Python→
+                                          Programming chain + Transitive),
+                                          Sara_Ali (Python→Programming),
+                                          Omar_Khaled (Java→Programming)
+  isColleagueOf Ahmed_Hassan? (inferred)  Sara_Ali (Symmetric)
+  Subskills of Programming? (inferred)    Python, Java, Django (Transitive)
+  ─────────────────────────────────────────────────────────────────
+
+  Note: HermiT on recruitment_v2.owl (no individuals yet) should report
+  CONSISTENT with no unsatisfiable classes. The two defined classes
+  will appear as empty until Stage 3 individuals are added.
+
+
+─────────────────────────────────────────────────────────────────
+5. HANDOVER CHECKLIST FOR PERSON 2 → PERSON 3
+─────────────────────────────────────────────────────────────────
+
+  Before handing recruitment_v2.owl to Person 3, verify:
+
+  [ ] HermiT reports "consistent" on recruitment_v2.owl with no red classes
+  [ ] Data Properties tab shows all 17 properties, each with domain + range
+  [ ] Description pane for Candidate shows "hasSkill some Skill" under SubClass Of
+  [ ] Description pane for Job shows both restrictions under SubClass Of
+  [ ] Description pane for Application shows "forJob exactly 1 Job" under SubClass Of
+  [ ] Description pane for Interview shows "conductedBy some Recruiter" under SubClass Of
+  [ ] Description pane for ExperiencedCandidate shows the Equivalent To expression
+  [ ] Description pane for HighPayingJob shows the Equivalent To expression
+  [ ] Screenshots 05–08 taken and placed in screenshots/ folder
+  [ ] Sections 3.2 and 5 written in the shared team report (Google Doc)
+  [ ] Google Sheet of 26 individuals prepared (see individuals_data.csv)
+  [ ] File saved as RDF/XML under the name "recruitment_v2.owl"
+
+
+─────────────────────────────────────────────────────────────────
+6. FILES DELIVERED IN THIS STAGE 2 PACKAGE
+─────────────────────────────────────────────────────────────────
+
+  recruitment_v2.owl              — the main OWL file for Stage 3 input
+  individuals_data.csv            — 26 individuals spreadsheet for Person 3
+  report_stage2_contributions.html — Sections 3.2 and 5 for the team report
+                                     (open in Word or paste into Google Docs)
+  validation_report.txt           — this file
+
+
+─────────────────────────────────────────────────────────────────
+7. KNOWN LIMITATIONS / HONEST NOTES
+─────────────────────────────────────────────────────────────────
+
+  • This OWL file was generated programmatically (not opened in Protégé).
+    Before handing it to Person 3, Person 2 should open it in Protégé
+    5.6 and run HermiT to confirm it loads and parses correctly.
+    The XML is valid RDF/XML and uses only standard OWL 2 DL constructs,
+    so it should load without errors.
+
+  • Screenshot placeholders (05–08) in the HTML report must be replaced
+    with actual Protégé screenshots by Person 2 before the handover.
+
+  • The individuals_data.csv uses quoted values and may need minor
+    reformatting if opened in Excel directly (use "Data > Text Import"
+    or open via Google Sheets for best results).
+
+  • The salary, score, and date fields in the CSV use the correct
+    XML Schema datatypes in the assertions column. Person 3 must select
+    the right datatype from Protégé's dropdown when entering values:
+      salary / score → xsd:decimal
+      age / yearsOfExperience → xsd:integer
+      dates → xsd:date  (enter as 2026-10-01)
+
+===================================================================
