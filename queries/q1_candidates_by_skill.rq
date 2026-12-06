@@ -7,6 +7,7 @@ SELECT DISTINCT ?candidate ?skillName
 WHERE {
   # Limit the first variable to resources typed as Candidates.
   ?candidate a :Candidate ;
+             # Follow each candidate's asserted skill relation.
              :hasSkill ?skill .
   ?skill :isSubSkillOf* :Python ;
          :skillName ?skillName .
