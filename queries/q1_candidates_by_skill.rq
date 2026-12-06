@@ -1,0 +1,10 @@
+PREFIX : <http://www.semanticweb.org/recruitment#>
+
+SELECT DISTINCT ?candidate ?skillName
+WHERE {
+  ?candidate a :Candidate ;
+             :hasSkill ?skill .
+  ?skill :isSubSkillOf* :Python ;
+         :skillName ?skillName .
+}
+ORDER BY ?candidate ?skillName
