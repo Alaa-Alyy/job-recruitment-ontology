@@ -1,0 +1,18 @@
+# Query 2 returns jobs paying 20000 or more, with the posting company,
+# ordered from the highest salary down.
+PREFIX : <http://www.semanticweb.org/recruitment#>
+
+SELECT ?jobTitle ?salary ?companyName
+WHERE {
+  # Limit the first variable to resources typed as Job.
+  ?job a :Job ;
+       :jobTitle ?jobTitle ;
+       :salary ?salary ;
+       # Follow the job's posting company.
+       :postedBy ?company .
+  ?company :companyName ?companyName .
+  # Keep only jobs at or above the salary threshold.
+  FILTER (?salary >= 20000)
+}
+# Highest salary first.
+ORDER BY DESC(?salary)
